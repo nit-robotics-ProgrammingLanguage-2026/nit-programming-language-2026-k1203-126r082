@@ -1,32 +1,43 @@
+
 #include <stdio.h>
 
-int can_make(int i, int n, int a[], int rem)
+int numbers[15];
+int count;
+
+int subset_sum(int position, int target)
 {
-    if (i == n) return 0;
-    if (rem == 0) return 1;
-    if (rem < 0) return 0;
-    return can_make(i + 1, n, a, rem - a[i]) || can_make(i + 1, n, a, rem);
+    if (target == 0)
+        return 1;
+
+    if (position >= count || target < 0)
+        return 0;
+
+    if (subset_sum(position + 1, target - numbers[position]))
+        return 1;
+
+    return subset_sum(position + 1, target);
 }
 
 int main(void)
 {
-    int n;
-    int a[20];
-    if (scanf("%d", &n) != 1) return 0;
-    for (int i = 0; i < n; i++)
-    {
-        scanf("%d", &a[i]);
-    }
     int target;
-    scanf("%d", &target);
 
-    if (can_make(0, n, a, target))
+    if (scanf("%d", &count) != 1)
+        return 0;
+
+    if (count < 1 || count > 15)
+        return 0;
+
+    for (int position = 0; position < count; position++)
     {
-        printf("YES\n");
+        if (scanf("%d", &numbers[position]) != 1)
+            return 0;
     }
-    else
-    {
-        printf("NO\n");
-    }
+
+    if (scanf("%d", &target) != 1)
+        return 0;
+
+    puts(subset_sum(0, target) ? "YES" : "NO");
+
     return 0;
 }
